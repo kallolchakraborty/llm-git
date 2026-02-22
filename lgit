@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+import sys
+import os
+
+# Add current directory to path so lgit_core can be imported
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from lgit_core.cli import cli
+
+if __name__ == "__main__":
+    cli()

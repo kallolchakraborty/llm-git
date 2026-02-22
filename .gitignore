@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environments
+.venv/
+venv/
+ENV/
+
+# LLM-Git internal data (if you don't want to track lgit's own metadata in git)
+.lgit/
+
+# Project specific artifacts
+lgit_dashboard.png
+lgit_terminal_mockup_*.png
+real_dashboard_screenshot_*.png
+staged.txt
+app.py
+feature.txt
