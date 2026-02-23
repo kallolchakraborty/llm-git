@@ -12,9 +12,6 @@ Traditional Git tracks **what** changed at the character level. **LLM-Git** trac
 ![LLM-Git Dashboard](lgit_dashboard.png)
 *A live capture of the LLM-Git dashboard showing active branches (`dev`), version tags (`v0.1-alpha`), and chronological semantic commits with intent and prompt metadata.*
 
-### ⌨️ Terminal Experience
-![Terminal Experience](lgit_terminal_mockup_1771799879414.png)
-*High-fidelity terminal output featuring Rich-formatted history and status panels.*
 
 ---
 
