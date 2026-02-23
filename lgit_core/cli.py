@@ -216,6 +216,17 @@ def diff(id_a, id_b):
         console.print(f"[bold red]Error:[/] {e}")
 
 @cli.command()
+@click.argument("remote")
+def push(remote):
+    """Push commits and data to an AI Colab Server."""
+    try:
+        with console.status(f"[bold green]Pushing to {remote}...[/]"):
+            result = engine.push(remote)
+        console.print(f"[bold green]✓[/] {result}")
+    except LGitError as e:
+        console.print(f"[bold red]Error:[/] {e}")
+
+@cli.command()
 @click.option("--port", default=8000, help="Port to serve the dashboard on")
 def dashboard(port):
     """Launch the reactive visual dashboard."""

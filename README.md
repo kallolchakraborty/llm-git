@@ -122,6 +122,7 @@ LLM-Git follows a **Decoupled Architecture** based on the **Observer** and **Str
 2.  **Persistence Layer (Storage Manager)**: An abstraction for Content-Addressable Storage (CAS). It maps content SHA-256 hashes to blob files and manages the "Refs" (branches and tags).
 3.  **Semantic Schema (Models)**: Defines the structured metadata (Prompt, Intent, Model) using Python Dataclasses with built-in serialization.
 4.  **UI Engine (Dashboard)**: A self-contained React application that consumes a JSON API provided by the CLI to visualize the semantic lineage.
+5.  **Network Synchronization**: Support for pushing the entire semantic graph and associated CAS blobs to a remote FastAPI-based AI Colab Server.
 
 ---
 
@@ -166,7 +167,7 @@ lgit_core/                  # Core package
 - [ ] **Full 3-Way Merge**: Intelligent conflict resolution for parallel AI outputs.
 - [ ] **Context Search**: Search history by Prompt keywords or Intent.
 - [ ] **Model Comparison**: Automated diffing between outputs of different models.
-- [ ] **Remote Sync**: Pushing semantic history to specialized AI-collab servers.
+- [x] **Remote Sync**: Pushing semantic history to specialized AI-collab servers.
 
 ---
 

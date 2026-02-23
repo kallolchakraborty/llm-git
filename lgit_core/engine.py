@@ -405,3 +405,58 @@ class LGitEngine:
                 diff_report.append(f"[MODIFIED] {file_path}")
         
         return "\n".join(diff_report) if diff_report else "No changes detected."
+
+    def push(self, remote_url: str) -> str:
+        """
+        Pushes commits and associated objects to an AI Colab Server.
+        Syncs SCM data and underlying blobs.
+        """
+        self.ensure_initialized()
+        
+        try:
+            import requests
+        except ImportError:
+            raise LGitError("The 'requests' library is required for push. Install it with: pip install requests")
+
+        history = self.get_history()
+        if not history:
+            return "Nothing to push."
+
+        # Collect all unique SCM blobs
+        all_hashes = set()
+        for commit in history:
+            for file_hash in commit.snapshot.values():
+                all_hashes.add(file_hash)
+
+        uploaded_blobs = 0
+        for blob_hash in all_hashes:
+            obj_path = self.storage.get_object_path(blob_hash)
+            if not obj_path.exists():
+                continue
+                
+            url = f"{remote_url.rstrip('/')}/v1/objects/upload"
+            try:
+                with open(obj_path, 'rb') as f:
+                    files = {'file': (blob_hash, f, 'application/octet-stream')}
+                    resp = requests.post(url, files=files, timeout=30)
+                    if resp.status_code == 201:
+                        uploaded_blobs += 1
+            except requests.RequestException as e:
+                raise LGitError(f"Failed to upload blob {blob_hash}: {str(e)}")
+
+        pushed_commits = 0
+        for commit in history:
+            url = f"{remote_url.rstrip('/')}/v1/commits"
+            try:
+                resp = requests.post(url, json=commit.to_dict(), timeout=30)
+                if resp.status_code == 201:
+                    pushed_commits += 1
+                elif resp.status_code == 409:
+                    # Commit already exists in the graph, continue
+                    pass
+                elif not resp.ok:
+                    raise LGitError(f"Server returned {resp.status_code} for commit {commit.id}: {resp.text}")
+            except requests.RequestException as e:
+                raise LGitError(f"Network error while pushing commit {commit.id}: {str(e)}")
+
+        return f"Push complete: {pushed_commits} new commits and {uploaded_blobs} missing blobs synced to {remote_url}."
